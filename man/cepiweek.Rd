@@ -4,7 +4,14 @@
 \alias{cepiweek}
 \title{Generate Continuous Epidemiological Week Index for a Date Column}
 \usage{
-cepiweek(data, col_date, start = NULL, format = "dmy", quiet = FALSE)
+cepiweek(
+  data,
+  col_date,
+  start = NULL,
+  format = "dmy",
+  quiet = FALSE,
+  monday = TRUE
+)
 }
 \arguments{
 \item{data}{A data frame containing the date column.}
@@ -21,6 +28,10 @@ day-month-year or year-month-day formats.}
 
 \item{quiet}{Logical. If \code{FALSE} (default), a warning reports the number of values
 that could not be converted to a date. Set to \code{TRUE} to silence it.}
+
+\item{monday}{Logical. If \code{TRUE} (default), week 1 starts on the Monday of the
+week containing the start date. If \code{FALSE}, week 1 starts exactly on the start
+date (\code{start}, or the earliest date in the column).}
 }
 \value{
 A data frame with an added \code{cepiweek} column containing continuous week
@@ -48,7 +59,8 @@ dates to handle different conventions (day-month-year vs month-day-year).
 and reported in a warning (unless \code{quiet = TRUE}).
 \item Date-times (for example \code{"2024-01-15 10:30:00"}) are accepted; the time is ignored.
 \item A warning is issued if the \code{start} date is after the earliest date in the column.
-\item Continuous weeks are aligned to Mondays.
+\item By default (\code{monday = TRUE}), continuous weeks are aligned to Mondays. With
+\code{monday = FALSE}, they are 7-day intervals counted from the exact start date.
 }
 }
 \examples{

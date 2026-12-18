@@ -54,6 +54,9 @@ cepiweek(k, col_date = "date", start = "2024-01-01")
 
 # Silence the warning about non-convertible dates
 cepiweek(k, col_date = "date", quiet = TRUE)
+
+# Week 1 starts exactly on the start date instead of the Monday
+cepiweek(k, col_date = "date", start = "2024-01-04", monday = FALSE)
 ```
 
 The date column can be of class `Date`, `POSIXct` or `character`. Missing values, empty strings,

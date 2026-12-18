@@ -83,4 +83,21 @@ test_that("les arguments invalides produisent une erreur claire", {
   expect_error(cepiweek(data.frame(a = 1), col_date = "date"), "col_date")
 })
 
+test_that("monday = TRUE (defaut) commence le lundi", {
+  k = data.frame(date = c("2026-01-01", "2026-01-05", "2026-01-08"))
+  res = cepiweek(k, col_date = "date", start = "2026-01-01")
+  expect_equal(res$cepiweek, c(1L, 2L, 2L))
+})
+
+test_that("monday = FALSE commence exactement le jour de start", {
+  k = data.frame(date = c("2026-01-01", "2026-01-07", "2026-01-08", NA))
+  res = cepiweek(k, col_date = "date", start = "2026-01-01", monday = FALSE)
+  expect_equal(res$cepiweek, c(1L, 1L, 2L, NA))
+})
+
+test_that("monday doit etre TRUE ou FALSE", {
+  k = data.frame(date = "2026-01-01")
+  expect_error(cepiweek(k, col_date = "date", monday = NA), "monday")
+})
+
 

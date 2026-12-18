@@ -22,6 +22,9 @@
 #'   day-month-year or year-month-day formats.
 #' @param quiet Logical. If `FALSE` (default), a warning reports the number of values
 #'   that could not be converted to a date. Set to `TRUE` to silence it.
+#' @param monday Logical. If `TRUE` (default), week 1 starts on the Monday of the
+#'   week containing the start date. If `FALSE`, week 1 starts exactly on the start
+#'   date (`start`, or the earliest date in the column).
 #'
 #' @return A data frame with an added `cepiweek` column containing continuous week
 #'   indices. The date column is returned as class `Date`. Missing or non-convertible
@@ -57,18 +60,23 @@
 #'   and reported in a warning (unless `quiet = TRUE`).
 #' - Date-times (for example `"2024-01-15 10:30:00"`) are accepted; the time is ignored.
 #' - A warning is issued if the `start` date is after the earliest date in the column.
-#' - Continuous weeks are aligned to Mondays.
+#' - By default (`monday = TRUE`), continuous weeks are aligned to Mondays. With
+#'   `monday = FALSE`, they are 7-day intervals counted from the exact start date.
 #'
 #' @seealso \href{https://github.com/DanielDegina/cepiweek}{GitHub page of the package}.
 #'
 #' @export
-cepiweek = function(data, col_date, start = NULL, format = "dmy", quiet = FALSE) {
+cepiweek = function(data, col_date, start = NULL, format = "dmy", quiet = FALSE,
+                    monday = TRUE) {
   # Verifications des arguments
   if (!is.data.frame(data)) {
     stop("'data' doit etre un data.frame")
   }
   if (!is.character(col_date) || length(col_date) != 1L || !col_date %in% names(data)) {
     stop("'col_date' doit etre le nom d'une colonne de 'data'")
+  }
+  if (!is.logical(monday) || length(monday) != 1L || is.na(monday)) {
+    stop("'monday' doit etre TRUE ou FALSE")
   }
 
   # Conversion de la colonne en Date (NA si non convertible)
@@ -105,8 +113,13 @@ cepiweek = function(data, col_date, start = NULL, format = "dmy", quiet = FALSE)
     }
   }
 
-  # Lundi de la semaine contenant la date de depart
-  date_min_d1w = lubridate::floor_date(date_min, unit = "week", week_start = 1)
+  # Premier jour de la semaine 1 :
+  # TRUE = lundi de la semaine de depart ; FALSE = date de depart elle-meme
+  date_min_d1w = if (monday) {
+    lubridate::floor_date(date_min, unit = "week", week_start = 1)
+  } else {
+    date_min
+  }
 
   # Indice de semaine continu (NA si la date est NA)
   data$cepiweek = as.integer(
