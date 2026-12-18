@@ -1,3 +1,10 @@
+# cepiweek 0.3.0
+
+* New argument `monday`. With `monday = TRUE` (default), week 1 starts on the
+  Monday of the week containing the start date, as before. With
+  `monday = FALSE`, week 1 starts exactly on the start date.
+* The default behaviour is unchanged.
+
 # cepiweek 0.2.0
 
 ## Behaviour changes
@@ -29,9 +36,3 @@
 
 * Previous version published on CRAN
 
-# cepiweek 0.3.0
-
-* New argument `monday`. With `monday = TRUE` (default), week 1 starts on the
-  Monday of the week containing the start date, as before. With
-  `monday = FALSE`, week 1 starts exactly on the start date.
-* The default behaviour is unchanged.

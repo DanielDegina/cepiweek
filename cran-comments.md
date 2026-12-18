@@ -12,3 +12,7 @@ This is an update of the existing package (previous CRAN version: 0.2.0).
 * New argument `monday` (default TRUE). With `monday = FALSE`, week 1 starts
   exactly on the start date instead of the Monday of that week.
 * Default behaviour is unchanged.
+
+## Reverse dependencies
+There are no reverse dependencies.
+
