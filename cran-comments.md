@@ -1,6 +1,6 @@
 ## Test environments
 * Local: Windows 11 x64, R 4.6.0 (ucrt)
-* win-builder: R Under development (unstable) (2026-10-10 r90659 ucrt),
+* win-builder: R Under development (unstable) (2026-12-17 r91109 ucrt),
   Windows Server 2022 x64
 
 ## R CMD check results
